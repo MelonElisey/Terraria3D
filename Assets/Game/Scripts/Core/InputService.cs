@@ -5,7 +5,7 @@ using UnityEngine;
 using UnityEngine.InputSystem;
 using Zenject;
 
-public class InputService : IInputService
+public class InputService : IInputService, IInitializable, IDisposable
 {
     private InputActions _input = new();
     
@@ -15,6 +15,7 @@ public class InputService : IInputService
     public event Action JumpPressed;
     public event Action UseStarted;
     public event Action UseStopped;
+    public event Action<Vector2> LookPerformed;
     
     public Vector2 Direction => _direction;
     public bool IsUsing => _isUsing;
